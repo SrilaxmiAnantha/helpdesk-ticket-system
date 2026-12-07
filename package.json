@@ -1,0 +1,26 @@
+{
+  "name": "helpdesk-ticket-system",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Full-stack helpdesk ticket system: FastAPI + React + Playwright",
+  "scripts": {
+    "setup": "npm run setup:api && npm run setup:web && npm run setup:e2e",
+    "setup:api": "python -m venv backend/.venv && node scripts/py.mjs -m pip install -r requirements-dev.txt",
+    "setup:web": "npm --prefix frontend install",
+    "setup:e2e": "npm --prefix e2e install && npm --prefix e2e exec playwright install chromium",
+    "db:migrate": "node scripts/py.mjs -m alembic upgrade head",
+    "db:seed": "node scripts/py.mjs -m app.seed --reset",
+    "db:showcase": "node scripts/py.mjs -m app.seed --reset --showcase",
+    "dev": "concurrently -n api,web -c blue,green \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "node scripts/py.mjs -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000",
+    "dev:web": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "lint:api": "node scripts/py.mjs -m ruff check .",
+    "test:api": "node scripts/py.mjs -m pytest",
+    "test:e2e": "npm --prefix e2e test",
+    "test": "npm run test:api && npm run test:e2e"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
