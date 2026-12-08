@@ -208,11 +208,3 @@ Fictional local accounts created by `npm run db:seed`. Never use them in a real 
 | Customer | `customer2@helpdesk.test` | `Customer@123` |
 | Inactive customer (login blocked) | `inactive@helpdesk.test` | `Customer@123` |
 
-## Resume bullet points
-
-- Built a full-stack help desk (FastAPI, SQLAlchemy 2, React, Vite) with role-based access for customers, agents and admins, JWT authentication and bcrypt password hashing.
-- Designed a ticket workflow engine with enforced status transitions, SLA deadlines and overdue detection, exposing `allowed_transitions` so the UI never duplicates business rules.
-- Enforced data isolation on the server: customers cannot read other customers' tickets (404) and never receive agent-only internal notes, with tests covering each boundary.
-- Modelled the schema with Alembic migrations and ran it on both SQLite and PostgreSQL, selected through a single `DATABASE_URL`.
-- Wrote 100+ pytest tests and a Playwright + TypeScript suite (Page Object Model, per-role storage state, API and UI projects) running against an isolated database.
-- Set up GitHub Actions CI to lint, test against PostgreSQL, build the frontend and run end-to-end tests.
